@@ -1,0 +1,5 @@
+# TankNAS plugin cron entries (merged by /usr/local/sbin/update_cron)
+*/10 * * * * /bin/bash /boot/config/plugins/tanknas/scripts/guard.sh >/dev/null 2>&1
+30 3 * * * /bin/bash /boot/config/plugins/tanknas/scripts/share-sizes.sh >/dev/null 2>&1
+*/5 * * * * /bin/bash /boot/config/plugins/tanknas/scripts/tailscale-watch.sh >/dev/null 2>&1
+20 4 * * * /bin/bash /boot/config/plugins/tanknas/scripts/cloud-backup.sh >/dev/null 2>&1

@@ -1,0 +1,91 @@
+<?xml version="1.0" standalone="yes"?>
+<!DOCTYPE PLUGIN [
+<!ENTITY name      "tanknas">
+<!ENTITY author    "TankNAS">
+<!ENTITY version   "2026.11.23">
+<!ENTITY launch    "TankNAS">
+<!ENTITY plugdir   "/usr/local/emhttp/plugins/&name;">
+<!ENTITY flash     "/boot/config/plugins/&name;">
+]>
+<PLUGIN name="&name;" author="&author;" version="&version;" launch="&launch;" min="6.12.0" icon="server" support="">
+<CHANGES>
+###2026.11.23
+- 新增网盘备份（方案 A）：内置 OpenList 网关容器（WebDAV :5244）+ 宿主机 rclone，照片按扩展名过滤后 copy 到百度/夸克网盘
+- 新增 scripts/cloud-setup.sh（开机自愈：rclone 从 flash 解包、OpenList 容器、rclone.conf、admin WebDAV 权限）
+- 新增 scripts/cloud-backup.sh + cron 每日 04:20 增量备份，日志 /var/log/tanknas/cloud-backup.log
+- 新增下载中心：文件夹 / 多选 / 购物车 / 监控整天打包统一进下载中心，后台打包，完成后自动下载
+- 新增 downloads.* API 与 /var/tmp/tanknas/downloads.json 注册表；按内容去重复用、取消/重试/删除/清理
+- ZIP 保留时长与缓存上限可在“设置 → 通用 → 打包下载缓存”调整（1–168 小时 / 1–200 GB），guard.sh 读取同一份配置
+- HEAD 请求按 GET 路由，下载器/浏览器的 HEAD 探测不再 405；旧 jobs.download 接口保持兼容
+###2026.11.19
+- Unraid 顶部导航新增 TankNAS 入口（位于“设置”与“插件”之间），点开即内嵌控制台
+- 修正插件页图标链接（launch 由 Tools/TankNAS 改为 TankNAS，原来会 404）
+- 侧边栏菜单在矮窗口/内嵌模式下可滚动，不再被截断
+- 新增 docs/CLOUD-BACKUP.md：百度/夸克网盘挂载与备份方案调研
+###2026.11.14
+- 设备页新增“电源控制”：Tasmota / Shelly / ESPHome / 通用 HTTP 智能插座与继电器
+- 新增“强制重启”：断电 → 上电 → 魔术包，用于真正死机无法 WoL 的场景
+- 新增“卡死后自动断电重启”（离线 + 两次 WoL 失败后，可配置冷却与次数）
+- 新增看门狗 / panic 自动重启辅助脚本（tools/enable_hang_recovery_197.sh）
+###2026.11.10
+- 新增“设备”页：局域网设备清单、实时在线状态、Wake-on-LAN 魔术包
+- 新增 noVNC 远程桌面网关（经 Unraid 登录保护，支持任意已登记 VNC 设备）
+- 新增设备守护：自动探测、离线自动唤醒、最近在线/唤醒记录
+- 新增局域网扫描，快速把其他机器加入清单
+###2026.11.01
+- Initial release: 类群晖管理控制台（概览/存储/文件/应用/用户/系统/设置）
+- 原生 Tailscale 接入（可选）
+- DNS 守卫与后台任务
+</CHANGES>
+
+<!-- INSTALL (runs at boot from /etc/rc.d/rc.local and on manual install) -->
+<FILE Run="/bin/bash">
+<INLINE>
+FLASH=/boot/config/plugins/tanknas
+APP=/usr/local/emhttp/plugins/tanknas
+mkdir -p /var/log /var/log/tanknas /var/tmp/tanknas /var/run/tailscale
+mkdir -p /var/tmp/tanknas/jobs /var/tmp/tanknas/thumbs /var/tmp/tanknas/zips /var/tmp/tanknas/uploads /var/tmp/tanknas/logs
+
+# App is served straight from the flash copy through a symlink (updates are instant)
+rm -rf "$APP" 2>/dev/null
+ln -sfn "$FLASH/app" "$APP"
+
+# Tailscale binaries live on flash (vfat has no exec bit), so install them into tmpfs
+if [ -f "$FLASH/tailscale/tailscaled" ]; then
+  install -m 0755 "$FLASH/tailscale/tailscaled" /usr/local/sbin/tailscaled
+fi
+if [ -f "$FLASH/tailscale/tailscale" ]; then
+  install -m 0755 "$FLASH/tailscale/tailscale" /usr/local/sbin/tailscale
+fi
+
+# Start helper services (idempotent, background so plugin install does not block boot)
+nohup /bin/bash "$FLASH/scripts/start.sh" >>/var/log/tanknas/install.log 2>&amp;1 &amp;
+echo "TankNAS installed: $APP"
+</INLINE>
+</FILE>
+
+<!-- REMOVE -->
+<FILE Run="/bin/bash" Method="remove">
+<INLINE>
+/bin/bash /boot/config/plugins/tanknas/scripts/vnc-gateway.sh stop 2>/dev/null
+/bin/bash /boot/config/plugins/tanknas/scripts/devices-watch.sh stop 2>/dev/null
+pkill -f 'tanknas/app/vnc-gateway.php' 2>/dev/null
+pkill -f 'tanknas/app/devices-watch.php' 2>/dev/null
+pkill -x tailscaled 2>/dev/null
+pkill -f 'tanknas/app/jobs/worker.php' 2>/dev/null
+rm -rf /usr/local/emhttp/plugins/tanknas
+for p in 80 443; do
+  for i in 1 2 3; do
+    iptables -t nat -D PREROUTING -i tailscale0 -p tcp --dport $p -j DNAT --to-destination 192.168.31.99:$p 2>/dev/null || true
+  done
+done
+rm -f /usr/local/sbin/tailscaled /usr/local/sbin/tailscale
+mkdir -p /boot/config/plugins-removed
+if [ -d /boot/config/plugins/tanknas ]; then
+  mv /boot/config/plugins/tanknas "/boot/config/plugins-removed/tanknas-$(date +%Y%m%d-%H%M%S)"
+fi
+/usr/local/sbin/update_cron >/dev/null 2>&amp;1
+echo "TankNAS removed"
+</INLINE>
+</FILE>
+</PLUGIN>

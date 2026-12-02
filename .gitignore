@@ -1,0 +1,8 @@
+tools/.nas.env
+vendor/
+backup/
+*.log
+__pycache__/
+.tmp/
+.incoming/
+.ts.txt

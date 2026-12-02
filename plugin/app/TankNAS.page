@@ -1,0 +1,35 @@
+Menu="Tasks:45 Tools:30"
+Type="xmenu"
+Name="TankNAS"
+Title="TankNAS 控制台"
+Icon="server"
+Tag="server"
+---
+<style>
+#tn-frame-wrap{position:relative;margin-top:4px}
+#tn-frame{display:block;width:100%;height:calc(100vh - 240px);min-height:320px;border:0;border-radius:8px;background:#0f1720;box-shadow:0 2px 10px rgba(15,23,42,.12)}
+#tn-frame-links{margin:6px 0 0;font-size:12px;line-height:16px;opacity:.75}
+#tn-frame-links a{color:inherit;text-decoration:underline}
+</style>
+<div id="tn-frame-wrap">
+  <iframe id="tn-frame" src="/plugins/tanknas/" title="TankNAS 控制台" allow="clipboard-write; fullscreen"></iframe>
+  <p id="tn-frame-links">控制台也可单独打开：<a href="/plugins/tanknas/" target="_blank" rel="noopener">在新标签页打开</a></p>
+</div>
+<script>
+(function () {
+  var frame = document.getElementById('tn-frame');
+  if (!frame) return;
+  function fit() {
+    var top = frame.getBoundingClientRect().top;
+    var h = Math.max(320, Math.floor(window.innerHeight - top - 36));
+    frame.style.height = h + 'px';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+  setTimeout(fit, 150);
+  setTimeout(fit, 600);
+  setTimeout(fit, 1500);
+  // 顶栏菜单在移动端会展开/收起，高度会变化
+  document.addEventListener('click', function () { setTimeout(fit, 250); }, true);
+})();
+</script>

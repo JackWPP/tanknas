@@ -1,0 +1,26 @@
+# go2rtc @ NAS (192.168.31.99)
+# 只做一件事：把小米摄像头的 P2P 流暴露成标准 RTSP，供录制和其它消费者复用。
+# 不在这里做任何转码（J4025 撑不住），转码在开发机上做。
+#
+# 注意：streams 里的 "cn" 是区域标识，真正的凭据在下面的 xiaomi: 块里。
+# 版本锁定 v1.9.13：v1.9.14 对本机 CS2 有回归 bug，勿升级。
+
+log:
+  level: info
+  format: text
+
+api:
+  listen: "127.0.0.1:1984"
+
+rtsp:
+  listen: "0.0.0.0:8554"
+
+# 小米账号凭据（token 由登录助手生成，会过期，全部 401 时需重新登录）
+xiaomi:
+  "916094247": "V1:pwROAesIuzMBPe5slLSsQvjqqU4XY711dE8b36p2W9iN6VjDkUjgvdbqBMmPoX/EgaIvn1nHkxSTzJHl3A49852LQu0VTjqwwavvrvJW8wXTlWajUw+rHL/Hskix6Zf01euiWXVJtYPfYTO6KnJ+YkVIkhyOMsRAUHkxdQJj62kH1uaI/MsrWd/QFw9uwWO7TFmKtdvlw9wHw/oSEq7jaTC/11ULbcM/jp0fwhmo9LJAxEMkc+mknSWT+g7UF9cf6Hyf8DPijhf7PZqMX9bhQ3MF2LhzCJ+BIOwQWIl0bVQ="
+
+streams:
+  # 192.168.31.108  小米智能摄像机2 云台版（2K）
+  cam_039c01: "xiaomi://916094247:cn@192.168.31.108?did=1075585881&model=chuangmi.camera.039c01&subtype=hd"
+  # 192.168.31.248  小米智能摄像机 4（4K）
+  cam_079ac1: "xiaomi://916094247:cn@192.168.31.248?did=1181687564&model=chuangmi.camera.079ac1&subtype=hd"

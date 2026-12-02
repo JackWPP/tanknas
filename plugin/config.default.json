@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "tailscale": {
+    "enabled": false,
+    "hostname": "tanknas",
+    "authkey": ""
+  },
+  "files": {
+    "chunk_size": 8388608,
+    "thumb_cache_mb": 500,
+    "show_hidden_default": false
+  },
+  "share_sizes": {
+    "auto_daily": true
+  },
+  "media": {
+    "enabled": true,
+    "roots": [
+      "/mnt/user"
+    ],
+    "exclude": [
+      "appdata",
+      "system",
+      "domains",
+      "isos",
+      "#recycle",
+      "@eaDir",
+      "System Volume Information"
+    ],
+    "cache_dir": "/mnt/cache/.tanknas-media",
+    "cache_cap_gb": 20,
+    "pregen_concurrency": 1,
+    "video_posters": true
+  },
+  "camera": {
+    "enabled": true,
+    "roots": [
+      "/mnt/camera"
+    ],
+    "names": {}
+  },
+  "devices": {
+    "enabled": true,
+    "watch_interval": 20,
+    "vnc": {
+      "enabled": true,
+      "port": 6080
+    }
+  }
+}

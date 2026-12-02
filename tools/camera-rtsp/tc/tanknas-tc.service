@@ -1,0 +1,19 @@
+[Unit]
+Description=TankNAS 按需转码服务（录像两轨播放）
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=xgx
+Group=xgx
+Environment=TC_PORT=8091
+Environment=TC_MAX_CONC=2
+ExecStart=/usr/bin/python3 /home/xgx/nass/tools/camera-rtsp/tc/tc.py
+Restart=always
+RestartSec=3
+StandardOutput=append:/tmp/tanknas-tc.log
+StandardError=append:/tmp/tanknas-tc.log
+
+[Install]
+WantedBy=multi-user.target
