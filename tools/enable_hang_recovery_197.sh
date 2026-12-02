@@ -45,7 +45,7 @@ fi
 echo "== 1/3 写入 panic / lockup 设置"
 mkdir -p /etc/sysctl.d /etc/systemd/system.conf.d /etc/modules-load.d
 cat >"$SYSCTL_FILE" <<'EOF'
-# TankNAS: hang recovery for xgx-MS-7B89
+# TankNAS: hang recovery for the example workstation (adapt IP/MAC to your own)
 kernel.panic = 10
 kernel.panic_on_oops = 1
 kernel.hung_task_panic = 1
