@@ -72,4 +72,18 @@ if [ -f "$FLASH/scripts/cloud-setup.sh" ]; then
   /bin/bash "$FLASH/scripts/cloud-setup.sh" >>/var/log/tanknas/install.log 2>&1
 fi
 
+# Portable python (flash tarball -> tmpfs), used by the campus Srun auth daemon.
+if [ -s "$FLASH/bin/python.tar.gz" ] && [ ! -x /usr/local/python/bin/python3 ]; then
+  mkdir -p /usr/local/python
+  if tar -xzf "$FLASH/bin/python.tar.gz" -C /usr/local/python --strip-components=1 >/dev/null 2>&1; then
+    logger -t tanknas "portable python installed: $(/usr/local/python/bin/python3 -V 2>&1)"
+  fi
+fi
+
+# Campus Srun auth monitor (only when enabled in campus/config.json).
+if [ -f "$FLASH/campus/config.json" ] && command -v jq >/dev/null 2>&1 \
+   && [ "$(jq -r '.enabled // false' "$FLASH/campus/config.json" 2>/dev/null)" = "true" ]; then
+  /bin/bash "$FLASH/scripts/campus-watch.sh" start >>/var/log/tanknas/install.log 2>&1
+fi
+
 echo "$(date '+%F %T') start.sh done"

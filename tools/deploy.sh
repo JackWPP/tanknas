@@ -11,6 +11,10 @@ echo "== uploading app"
 $R putdir plugin/app "$FLASH/app" >/dev/null
 echo "== uploading scripts"
 $R putdir plugin/scripts "$FLASH/scripts" >/dev/null
+echo "== uploading campus code (per-file, preserves accounts.json/config.json)"
+$R put plugin/campus/srun.py "$FLASH/campus/srun.py" >/dev/null
+$R put plugin/campus/buct_auth.py "$FLASH/campus/buct_auth.py" >/dev/null
+$R put plugin/campus/accounts.example.json "$FLASH/campus/accounts.example.json" >/dev/null
 echo "== uploading plg / cron / config"
 $R put plugin/tanknas.plg /boot/config/plugins/tanknas.plg >/dev/null
 $R put plugin/tanknas.cron "$FLASH/tanknas.cron" >/dev/null

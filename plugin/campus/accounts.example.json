@@ -1,0 +1,15 @@
+{
+  "accounts": [
+    {
+      "username": "2021060187",
+      "password": "在此填入你的密码",
+      "remark": "主账号"
+    },
+    {
+      "username": "2023060172",
+      "password": "在此填入备用账号密码",
+      "remark": "备用",
+      "enabled": false
+    }
+  ]
+}

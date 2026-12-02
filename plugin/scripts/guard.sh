@@ -113,6 +113,13 @@ if [ -f /boot/config/plugins/tanknas/scripts/vnc-gateway.sh ]; then
     || /bin/bash /boot/config/plugins/tanknas/scripts/vnc-gateway.sh start >>"$LOG" 2>&1
 fi
 
+# --- campus Srun auth monitor keepalive -------------------------------------
+if [ -f /boot/config/plugins/tanknas/campus/config.json ] && command -v jq >/dev/null 2>&1 \
+   && [ "$(jq -r '.enabled // false' /boot/config/plugins/tanknas/campus/config.json 2>/dev/null)" = "true" ]; then
+  /bin/bash /boot/config/plugins/tanknas/scripts/campus-watch.sh status >/dev/null 2>&1 \
+    || /bin/bash /boot/config/plugins/tanknas/scripts/campus-watch.sh start >>"$LOG" 2>&1
+fi
+
 # --- keep plugin cron registered (boot runs start.sh before the plugin symlink) ---
 if [ -L /var/log/plugins/tanknas.plg ] && ! crontab -l 2>/dev/null | grep -q 'tanknas/scripts/guard.sh'; then
   /usr/local/sbin/update_cron >/dev/null 2>&1

@@ -6,3 +6,5 @@ __pycache__/
 .tmp/
 .incoming/
 .ts.txt
+plugin/campus/accounts.json
+plugin/campus/data/

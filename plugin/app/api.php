@@ -19,7 +19,7 @@ function tn_require_libs(array $names): void
         require_once __DIR__ . '/lib/' . $n . '.php';
     }
 }
-$tnAllLibs = ['metrics', 'storage', 'users', 'docker', 'exif', 'media', 'media_index', 'media_video', 'camera', 'files', 'jobs', 'downloads', 'logs', 'notifications', 'system', 'devices', 'tailscale', 'health', 'cloud'];
+$tnAllLibs = ['metrics', 'storage', 'users', 'docker', 'exif', 'media', 'media_index', 'media_video', 'camera', 'files', 'jobs', 'downloads', 'logs', 'notifications', 'system', 'devices', 'tailscale', 'health', 'cloud', 'campus'];
 $tnMedia = ['media', 'media_index', 'media_video'];
 $routeLibs = [
     'bootstrap' => ['files', 'system'],
@@ -126,6 +126,13 @@ $routeLibs = [
     'cloud.run' => ['cloud'],
     'cloud.log' => ['cloud'],
     'cloud.remote' => ['cloud'],
+    'campus.status' => ['campus'],
+    'campus.login' => ['campus'],
+    'campus.logout' => ['campus'],
+    'campus.monitor' => ['campus'],
+    'campus.accounts.save' => ['campus'],
+    'campus.config.save' => ['campus'],
+    'campus.log' => ['campus'],
 ];
 
 $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
@@ -247,6 +254,13 @@ $routes = [
     'cloud.run' => ['POST', 'tn_action_cloud_run', true, false],
     'cloud.log' => ['GET', 'tn_action_cloud_log', false, false],
     'cloud.remote' => ['GET', 'tn_action_cloud_remote', false, false],
+    'campus.status' => ['GET', 'tn_action_campus_status', false, false],
+    'campus.login' => ['POST', 'tn_action_campus_login', true, false],
+    'campus.logout' => ['POST', 'tn_action_campus_logout', true, false],
+    'campus.monitor' => ['POST', 'tn_action_campus_monitor', true, false],
+    'campus.accounts.save' => ['POST', 'tn_action_campus_accounts_save', true, false],
+    'campus.config.save' => ['POST', 'tn_action_campus_config_save', true, false],
+    'campus.log' => ['GET', 'tn_action_campus_log', false, false],
 ];
 
 $action = (string)($_POST['action'] ?? $_GET['action'] ?? '');

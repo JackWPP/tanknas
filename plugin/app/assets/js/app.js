@@ -11,6 +11,7 @@ const ROUTES = {
   files: { title: '文件', sub: '浏览与管理 NAS 文件', load: () => import('./pages/files.js') },
   downloads: { title: '下载', sub: '打包下载与传输记录', load: () => import('./pages/downloads.js') },
   cloud: { title: '网盘备份', sub: '照片增量备份到百度 / 夸克', load: () => import('./pages/cloud.js') },
+  campus: { title: '校园网', sub: '深澜 Srun 认证与断网自动重连', load: () => import('./pages/campus.js') },
   media: { title: '媒体', sub: '照片、RAW 与视频', load: () => import('./pages/media.js') },
   camera: { title: '监控', sub: '摄像头录像时间轴与回放', load: () => import('./pages/camera.js') },
   apps: { title: '应用', sub: 'Docker 容器与应用', load: () => import('./pages/apps.js') },
