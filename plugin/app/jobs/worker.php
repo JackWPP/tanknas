@@ -203,6 +203,26 @@ try {
             $result = $stats;
             break;
 
+        case 'cloud_backup':
+            $script = TN_FLASH . '/scripts/cloud-backup.sh';
+            if (!is_file($script)) {
+                throw new RuntimeException('备份脚本不存在');
+            }
+            tn_job_update($id, ['message' => '备份进行中（详见日志）']);
+            // 手动触发：即使自动备份停用（ENABLED=0）也强制跑一次。
+            [$rc, $out] = tn_cmd(['bash', '-c', 'TN_CLOUD_FORCE=1 exec bash ' . escapeshellarg($script)], 86400);
+            $st = tn_read_json(TN_LOG . '/cloud-backup.status.json') ?? [];
+            $result = [
+                'rc' => $rc,
+                'ok' => !empty($st['ok']),
+                'message' => (string)($st['message'] ?? ''),
+                'remote' => (string)($st['remote'] ?? ''),
+            ];
+            if (empty($st['ok'])) {
+                throw new RuntimeException('备份失败: ' . ((string)($st['message'] ?? '') ?: trim($out)));
+            }
+            break;
+
         case 'share_sizes':
             $script = TN_FLASH . '/scripts/share-sizes.sh';
             if (!is_file($script)) {

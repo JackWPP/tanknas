@@ -25,6 +25,10 @@ BWLIMIT=""
 INCLUDE="jpg jpeg png heic heif dng nef cr2 arw raf tif tiff bmp webp"
 SOURCES=()
 if [ -f "$CONF" ]; then . "$CONF"; fi
+CONF_ENABLED=$ENABLED
+
+# Manual run from the console forces a run even when auto backup is disabled.
+if [ "${TN_CLOUD_FORCE:-0}" = "1" ]; then ENABLED=1; fi
 
 log() { echo "$(date '+%F %T') $*" >>"$LOG"; }
 
@@ -34,7 +38,7 @@ json_esc() { local s=$1; s=${s//\\/\\\\}; s=${s//\"/\\\"}; printf '%s' "$s"; }
 status() { # status <ok> <message> [current]
   local ok=$1 msg=$2 cur=${3:-}
   printf '{"ts":"%s","ok":%s,"message":"%s","current":"%s","remote":"%s","enabled":%s}\n' \
-    "$(date '+%FT%T%z')" "$ok" "$(json_esc "$msg")" "$(json_esc "$cur")" "$(json_esc "$REMOTE")" "$ENABLED" >"$STATUS"
+    "$(date '+%FT%T%z')" "$ok" "$(json_esc "$msg")" "$(json_esc "$cur")" "$(json_esc "$REMOTE")" "${CONF_ENABLED:-$ENABLED}" >"$STATUS"
 }
 
 # ---- failure alerting (dedup: only on ok->fail transition or once / 24h) ----

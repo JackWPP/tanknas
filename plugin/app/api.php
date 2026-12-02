@@ -19,7 +19,7 @@ function tn_require_libs(array $names): void
         require_once __DIR__ . '/lib/' . $n . '.php';
     }
 }
-$tnAllLibs = ['metrics', 'storage', 'users', 'docker', 'exif', 'media', 'media_index', 'media_video', 'camera', 'files', 'jobs', 'downloads', 'logs', 'notifications', 'system', 'devices', 'tailscale', 'health'];
+$tnAllLibs = ['metrics', 'storage', 'users', 'docker', 'exif', 'media', 'media_index', 'media_video', 'camera', 'files', 'jobs', 'downloads', 'logs', 'notifications', 'system', 'devices', 'tailscale', 'health', 'cloud'];
 $tnMedia = ['media', 'media_index', 'media_video'];
 $routeLibs = [
     'bootstrap' => ['files', 'system'],
@@ -121,6 +121,11 @@ $routeLibs = [
     'power.reboot' => [],
     'power.shutdown' => [],
     'diagnostics' => ['storage', 'system', 'tailscale', 'devices', 'notifications', 'logs'],
+    'cloud.status' => ['cloud'],
+    'cloud.config.save' => ['cloud'],
+    'cloud.run' => ['cloud'],
+    'cloud.log' => ['cloud'],
+    'cloud.remote' => ['cloud'],
 ];
 
 $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
@@ -237,6 +242,11 @@ $routes = [
     'power.reboot' => ['POST', 'tn_action_power_reboot', true, false],
     'power.shutdown' => ['POST', 'tn_action_power_shutdown', true, false],
     'diagnostics' => ['GET', 'tn_action_diagnostics', false, false],
+    'cloud.status' => ['GET', 'tn_action_cloud_status', false, false],
+    'cloud.config.save' => ['POST', 'tn_action_cloud_config_save', true, false],
+    'cloud.run' => ['POST', 'tn_action_cloud_run', true, false],
+    'cloud.log' => ['GET', 'tn_action_cloud_log', false, false],
+    'cloud.remote' => ['GET', 'tn_action_cloud_remote', false, false],
 ];
 
 $action = (string)($_POST['action'] ?? $_GET['action'] ?? '');
