@@ -11,8 +11,8 @@ TankNAS 的“设备”页把家里常开的机器、需要时唤醒的机器和
 
 > 预置设备：`本机 · my-desktop`，`192.168.31.197`，MAC `02:00:00:00:00:01`，VNC `5900`。
 
-![设备页](screenshots/devices.png)
-![VNC 密码提示](screenshots/vnc.png)
+![设备页](../screenshots/devices.png)
+![VNC 密码提示](../screenshots/vnc.png)
 
 ---
 

@@ -76,5 +76,5 @@ TankNAS 把「文件夹 / 多选 / 购物车 / 监控整天」的打包结果统
 | 重启后条目消失 | 注册表在内存盘，属预期；重新打包，已下载到本地的文件不受影响 |
 | 输出文件名乱码 | 浏览器按 UTF-8 保存；仍乱码请升级浏览器后重新下载 |
 
-> 相关：后台任务与注册表实现见 `docs/ARCHITECTURE.md` 的“7.5 统一下载中心”，
-> 接口参数见 `docs/API.md`，验收脚本为 `tools/verify_downloads.sh` 与 `tools/test_downloads.py`。
+> 相关：后台任务与注册表实现见 `../dev/ARCHITECTURE.md` 的“7.5 统一下载中心”，
+> 接口参数见 `../dev/API.md`，验收脚本为 `tools/verify_downloads.sh` 与 `tools/test_downloads.py`。

@@ -238,9 +238,9 @@ curl -s -X POST "http://127.0.0.1/plugins/tanknas/api.php?action=devices.check" 
 }
 ```
 
-网关只监听 `127.0.0.1:6080`，经 nginx `/wsproxy/6080/` 暴露；详见 [DEVICES.md](DEVICES.md)。
+网关只监听 `127.0.0.1:6080`，经 nginx `/wsproxy/6080/` 暴露；详见 [DEVICES.md](../guide/DEVICES.md)。
 
-电源控制的选型、适配器和风险见 [POWER.md](POWER.md)。
+电源控制的选型、适配器和风险见 [POWER.md](../guide/POWER.md)。
 
 ## 错误码
 

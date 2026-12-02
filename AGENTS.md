@@ -1,7 +1,7 @@
 # AGENTS.md — 接管本仓库并改造你自己的 Unraid
 
 > 面向 AI Agent / 二次开发者。目标：克隆本仓库后，无需原作者即可理解、部署、验证，并把它适配到**你自己的** Unraid NAS。
-> 人类读者请先看 [README.md](README.md)；架构细节看 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+> 人类读者请先看 [README.md](README.md)；架构细节看 [docs/dev/ARCHITECTURE.md](docs/dev/ARCHITECTURE.md)。
 
 ## 0. 这是什么
 
@@ -11,7 +11,7 @@ TankNAS = 跑在 **Unraid 自带 PHP-FPM（root）** 上的类群晖管理控制
 
 ## 1. 接管第一步（部署到你的 NAS）
 
-1. 读 `README.md` + `docs/ARCHITECTURE.md` + `docs/OPS.md`。
+1. 读 `README.md` + `docs/dev/ARCHITECTURE.md` + `docs/ops/OPS.md`。
 2. `cp tools/.nas.env.example tools/.nas.env`，填你的 NAS `NAS_HOST/NAS_PORT/NAS_USER`；认证推荐 SSH key（`NAS_KEY`），过渡期可用 `NAS_PASS`。**`.nas.env` 已 gitignore，绝不提交。**
 3. 前置：Unraid 6.12.x、SSH root 可达、闪存余量 >150MB（Tailscale/ffmpeg/python 静态包）。
 4. `bash tools/deploy.sh` —— 上传 app/scripts/campus/plg/cron 并执行 `start.sh`（建符号链接、注册 cron、修 DNS、起守护）。

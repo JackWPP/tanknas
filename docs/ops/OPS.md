@@ -150,7 +150,7 @@ curl -s -X POST "http://127.0.0.1/plugins/tanknas/api.php?action=devices.check" 
 - `auth_request` 生效：未登录访问 `/wsproxy/6080/health` 应 302 到 `/login`；127.0.0.1 直连应 200。
 - 设备状态长期“未探测”：检查 watcher 是否运行、`devices.json` 是否可读、`state.json` 是否写入。
 - 自动唤醒反复拉起已关机的设备：在设备编辑里关闭“自动唤醒”。
-- 详细说明：[DEVICES.md](DEVICES.md)。
+- 详细说明：[DEVICES.md](../guide/DEVICES.md)。
 
 ### v1.6 智能插座 / 强制重启
 
@@ -174,7 +174,7 @@ grep power /var/log/tanknas/audit.log | tail -20
 - 电源状态一直是 `unknown`：插座 IP/端口/类型错、局域网隔离、认证失败或 TLS 证书。
 - 自动重启不触发：确认 `auto_wake` 开、插座状态读到 `on`、WoL 已尝试 ≥2 次、离线时间 ≥`cycle_after`、`max_cycles>0`。
 - 强制重启本身失败：看 API 返回的 `cycle.steps` 哪一步失败；常见是插座 HTTP 401/超时。
-- 详细方案与适配器：[POWER.md](POWER.md)。
+- 详细方案与适配器：[POWER.md](../guide/POWER.md)。
 
 ### v1.3 购物车 / 上传 / ZIP
 
