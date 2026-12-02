@@ -1055,14 +1055,27 @@ function tn_media_pregen_worker(string $jobId, array $opts, callable $progress, 
     }
     $tier = tn_media_normalize_tier((string)($opts['tier'] ?? 'card'));
     $limit = max(1, min(5000, (int)($opts['limit'] ?? 500)));
-    $stmt = $db->prepare('SELECT path FROM media WHERE dir=:d OR dir LIKE :sub ESCAPE \'\\\' ORDER BY taken_at DESC LIMIT :lim');
-    $stmt->bindValue(':d', rtrim($dir, '/'), SQLITE3_TEXT);
-    $stmt->bindValue(':sub', tn_media_like(rtrim($dir, '/')) . '/%', SQLITE3_TEXT);
-    $stmt->bindValue(':lim', $limit, SQLITE3_INTEGER);
-    $res = $stmt->execute();
+    $full = !empty($opts['full']);
+    if ($full) {
+        // 全库预生成（填满 SSD 缓存）：遍历所有媒体，缓存命中自动跳过。
+        $res = $db->query('SELECT path FROM media ORDER BY dir, taken_at DESC');
+        $stmt = null;
+    } else {
+        $stmt = $db->prepare('SELECT path FROM media WHERE dir=:d OR dir LIKE :sub ESCAPE \'\\\' ORDER BY taken_at DESC LIMIT :lim');
+        $stmt->bindValue(':d', rtrim($dir, '/'), SQLITE3_TEXT);
+        $stmt->bindValue(':sub', tn_media_like(rtrim($dir, '/')) . '/%', SQLITE3_TEXT);
+        $stmt->bindValue(':lim', $limit, SQLITE3_INTEGER);
+        $res = $stmt->execute();
+    }
     $paths = [];
     while ($res && ($row = $res->fetchArray(SQLITE3_ASSOC))) $paths[] = (string)$row['path'];
-    $stmt->close();
+    if ($stmt) $stmt->close();
+    if ($full) {
+        // 全库填充只处理图片/RAW（EXIF/内嵌预览，无需 ffmpeg）；视频封面按需生成，
+        // 避免个别坏视频抽帧导致 worker 崩溃、整批预生成中断。
+        $videoExt = ['mp4', 'm4v', 'mov', 'mkv', 'webm', 'avi', 'ts', 'flv', 'wmv', 'mpg', 'mpeg'];
+        $paths = array_values(array_filter($paths, fn($p) => !in_array(strtolower(pathinfo($p, PATHINFO_EXTENSION)), $videoExt, true)));
+    }
     $done = 0;
     foreach ($paths as $p) {
         if ($cancelled()) throw new RuntimeException('任务已取消');

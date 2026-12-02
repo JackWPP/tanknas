@@ -30,6 +30,12 @@ fi
 # DNS guard first: tailscaled and plugin updates need a working resolver.
 /bin/bash "$FLASH/scripts/guard.sh" >>/var/log/tanknas/install.log 2>&1
 
+# Keep mover enabled: write-cache shares rely on the nightly cache->array sweep.
+# shareMoverActive lives only in runtime var.ini (reset on reboot), re-assert here.
+if grep -q 'shareMoverActive="no"' /var/local/emhttp/var.ini 2>/dev/null; then
+  sed -i 's/^shareMoverActive="no"/shareMoverActive="yes"/' /var/local/emhttp/var.ini
+fi
+
 # The RTC on this box can be hours off. DNS is fixed above, so step the clock
 # once with NTP before ntpd settles (ntpd -g would also do it, but only after DNS).
 if command -v ntpdate >/dev/null 2>&1 && command -v /etc/rc.d/rc.ntpd >/dev/null 2>&1; then

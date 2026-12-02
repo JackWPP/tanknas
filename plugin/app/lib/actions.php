@@ -1038,6 +1038,7 @@ function tn_action_media_pregen(): array
         'dir' => $dir,
         'tier' => $tier,
         'limit' => $limit,
+        'full' => (string)tn_param('full', '0') === '1',
     ]);
     return ['job' => $job];
 }
