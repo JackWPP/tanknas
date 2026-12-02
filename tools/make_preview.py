@@ -81,15 +81,15 @@ def main() -> int:
         "enabled": True,
         "hostname": "tanknas",
         "backend": "Running",
-        "ips": ["100.93.167.25", "fd7a:115c:a1e0::4a2b:1c3d"],
-        "dns_name": "tanknas.tailadc248.ts.net",
+        "ips": ["100.64.0.10", "fd7a:115c:a1e0::4a2b:1c3d"],
+        "dns_name": "tanknas.example-tailnet.ts.net",
         "version": "1.102.2-t6cac91817",
         "online": True,
         "auth_url": "",
         "peers": 6,
         "key_expiry": "2027-05-01T00:00:00Z",
         "error": "",
-        "urls": ["http://100.93.167.25/TankNAS", "http://tanknas.tailadc248.ts.net/TankNAS"],
+        "urls": ["http://100.64.0.10/TankNAS", "http://tanknas.example-tailnet.ts.net/TankNAS"],
         "log": ["2026-11-01 09:00:00 start", "2026-11-01 09:00:03 tailscale state=Running"],
     }
     data["dashboard"]["tailscale"] = data["tailscale.status"]

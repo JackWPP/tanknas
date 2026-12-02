@@ -175,7 +175,7 @@
   "name": "本机 · xgx-MS-7B89",
   "type": "pc",
   "ip": "192.168.31.197",
-  "mac": "2C:F0:5D:3D:50:32",
+  "mac": "02:00:00:00:00:01",
   "broadcast": "",
   "wol_port": 9,
   "check_port": 0,

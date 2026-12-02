@@ -9,7 +9,7 @@ TankNAS 的“设备”页把家里常开的机器、需要时唤醒的机器和
 - **可扩展**：.197 只是预置的一台，后续任何 VNC/WoL/智能插座设备都可以加进来。
 - **死机救回**：WoL 无法复位死机；配置智能插座后可断电重启（见 2.5 节）。
 
-> 预置设备：`本机 · xgx-MS-7B89`，`192.168.31.197`，MAC `2C:F0:5D:3D:50:32`，VNC `5900`。
+> 预置设备：`本机 · my-desktop`，`192.168.31.197`，MAC `02:00:00:00:00:01`，VNC `5900`。
 
 ![设备页](screenshots/devices.png)
 ![VNC 密码提示](screenshots/vnc.png)
@@ -114,7 +114,7 @@ WoL **不能复位死机**：机器卡住时网卡可能不再响应魔术包。
 
 ### 3.1 .197 的现状
 
-本机（`xgx-MS-7B89`）已经配置好：
+本机（`my-desktop`）已经配置好：
 
 ```bash
 # 用户级 systemd 服务（GDM 自动登录后启动）
@@ -143,7 +143,7 @@ ExecStart=/usr/bin/x11vnc -display :0 -auth /run/user/1000/gdm/Xauthority \
 
 - noVNC 资源位于 `/plugins/tanknas/vnc/`（noVNC 1.5.0，MPL-2.0）。
 - 网关地址：`/wsproxy/6080/websockify/<token>`；token 在打开时由 API 下发。
-- 远程访问请走 Tailscale 的 `http://tanknas.tailadc248.ts.net/TankNAS`，不要映射 5900 到公网。
+- 远程访问请走 Tailscale 的 `http://tanknas.example-tailnet.ts.net/TankNAS`，不要映射 5900 到公网。
 
 ### 3.3 重置 VNC 密码
 

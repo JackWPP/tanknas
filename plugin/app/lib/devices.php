@@ -176,29 +176,11 @@ function tn_power_configured(array $d): bool
 
 function tn_devices_defaults(): array
 {
-    $now = time();
+    // Start with an empty device list; add your own machines via the Devices page
+    // (or LAN scan). No site-specific seed is shipped in the public repo.
     return [
         'version' => 1,
-        'items' => [[
-            'id' => 'pc-197',
-            'name' => '本机 · xgx-MS-7B89',
-            'type' => 'pc',
-            'ip' => '192.168.31.197',
-            'mac' => '2C:F0:5D:3D:50:32',
-            'broadcast' => '',
-            'wol_port' => 9,
-            'check_port' => 0,
-            'auto_wake' => true,
-            'wake_cooldown' => 600,
-            'vnc_enabled' => true,
-            'vnc_host' => '192.168.31.197',
-            'vnc_port' => 5900,
-            'vnc_token' => tn_random_id(16),
-            'power' => tn_power_defaults(),
-            'notes' => '开发机 · camstream / DoorVision',
-            'created' => $now,
-            'updated' => $now,
-        ]],
+        'items' => [],
     ];
 }
 

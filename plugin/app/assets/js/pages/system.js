@@ -232,7 +232,7 @@ export async function mount(root, ctx) {
         </div>
         <div class="card col-4">
           <div class="card-head"><div><div class="card-title">${ui.icon('settings')}配置</div></div></div>
-          <div class="field"><label>设备名称（MagicDNS）</label><input class="input" id="ts-host" value="${ui.esc(cfg.tailscale?.hostname || 'tanknas')}" ${running ? 'disabled' : ''}><span class="hint">将得到 http://名称.tailadc248.ts.net</span></div>
+          <div class="field"><label>设备名称（MagicDNS）</label><input class="input" id="ts-host" value="${ui.esc(cfg.tailscale?.hostname || 'tanknas')}" ${running ? 'disabled' : ''}><span class="hint">将得到 http://名称.example-tailnet.ts.net</span></div>
           <div class="field"><label>开机自动启动</label><label class="check"><span class="switch"><input type="checkbox" id="ts-enable" ${cfg.tailscale?.enabled ? 'checked' : ''}><i></i></span><span>随 NAS 启动</span></label></div>
           <div class="field"><label>Auth Key（可选）</label><input class="input" id="ts-key" type="password" placeholder="${cfg.tailscale?.authkey_set ? '已保存，留空保持不变' : '可粘贴一次性 auth key 免交互'}" autocomplete="off"><span class="hint">留空则使用授权链接登录；保存后仅存放在 NAS 本地。</span></div>
           <button class="btn primary block" id="ts-save">${ui.icon('save')}保存配置</button>

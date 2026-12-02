@@ -3,7 +3,7 @@
 在 Unraid NAS 上运行的**类群晖管理控制台**。服务端运行在 NAS 自带的 PHP-FPM 中，前端是零依赖的单页应用；远程访问由 NAS 上的原生 Tailscale 提供，不开放公网端口。
 
 - 局域网：`http://192.168.31.99/TankNAS`
-- Tailscale（登录后）：`http://tanknas.tailadc248.ts.net/TankNAS`
+- Tailscale（登录后）：`http://tanknas.example-tailnet.ts.net/TankNAS`
 - 控制台本身也支持直接访问：`/plugins/tanknas/`
 
 安装插件后，Unraid 顶部导航会多出一个 **TankNAS** 按钮（位于「设置」与「插件」之间），点开即可内嵌使用控制台；`Tools → TankNAS 控制台` 仍然保留。
@@ -11,6 +11,17 @@
 ![Unraid 顶部入口](docs/screenshots/unraid-entry.png)
 
 > 账户与 Unraid 相同（Unraid 6.12 的 WebGUI 仅 root 可登录）。控制台不保存任何额外的密码。
+
+---
+
+## 给 AI Agent / 二次开发者
+
+本仓库按「**任意 Agent 克隆后即可接管并改造自己的 Unraid**」组织：
+
+- **[AGENTS.md](AGENTS.md)** —— 接管入口：仓库地图、部署/验证命令、工程约定、安全边界，以及「改造你自己的 Unraid」的**站点常量清单**（NAS IP/DNS/Tailscale 名/媒体根/监控根/校园网门户等，逐项给出文件位置）。
+- 凭据模板：`tools/.nas.env.example` → 复制为 `tools/.nas.env`（gitignore）；校园网凭据参考 `plugin/campus/accounts.example.json`（真实凭据只存 NAS 闪存，不进仓库）。
+- 部署：`bash tools/deploy.sh`；验收：`bash tools/verify_downloads.sh` / `tools/test_api.py` / `tools/test_media.py`。
+- 文中出现的 IP/MAC/tailnet/学号均为**示例值**，适配时替换为你自己的。
 
 ---
 
@@ -67,7 +78,7 @@
 
 ## 局域网设备、WoL 与 VNC（v1.5）
 
-- **设备页**：预置本机 `192.168.31.197`（MAC `2C:F0:5D:3D:50:32`，VNC `5900`）；之后可添加任意局域网机器。
+- **设备页**：预置本机 `192.168.31.197`（MAC `02:00:00:00:00:01`，VNC `5900`）；之后可添加任意局域网机器。
 - **实时状态**：守护进程每 20 秒 ping / TCP 探测，显示在线、延迟、最近在线、在线时长；离线 60 秒后可按开关自动唤醒。
 - **Wake-on-LAN**：魔术包同时发往全网广播、子网广播和目标 IP；需 BIOS/网卡开启 WoL、使用有线网络（Windows 关闭快速启动）。
 - **VNC 远程桌面**：noVNC 1.5.0 + PHP WebSocket 网关，浏览器里直接操作设备；网关只监听 `127.0.0.1:6080`，经 Unraid 登录和每设备随机 token 保护，复用 nginx 自带的 `/wsproxy/`，不改 nginx 配置。
@@ -206,7 +217,7 @@ ssh root@192.168.31.99 '/usr/local/sbin/plugin remove tanknas.plg'
    /usr/local/sbin/tailscale --socket=/var/run/tailscale/tailscaled.sock up --hostname=tanknas --accept-dns=false --netfilter-mode=off
    ```
 3. 在任意设备打开授权链接，用 tailnet 账号登录。
-4. 状态变为 `Running` 后，获得 `100.x` 地址与 `tanknas.tailadc248.ts.net`。
+4. 状态变为 `Running` 后，获得 `100.x` 地址与 `tanknas.example-tailnet.ts.net`。
 
 节点上线后，`tailscale-net.sh` 会添加一条 DNAT 规则，把 tailnet 的 `:80` 转发到 `192.168.31.99:80`。**DNAT 保留原始 100.x 源地址**，因此 Unraid 的登录校验仍然生效；如果直接用 `tailscale serve` 反代到 127.0.0.1，会触发 Unraid 的 localhost 信任而绕过登录，所以没有采用。
 
@@ -295,4 +306,4 @@ tools/shot.sh 'file:///tmp/tnpreview/index.html#/dashboard' /tmp/dash.png 1440 1
 
 ## 许可
 
-仅用于你自己的 NAS 管理。Tailscale 二进制遵循其上游许可（BSD-3-Clause）。
+MIT（见 [LICENSE](LICENSE)）。 bundled 的第三方组件遵循其上游许可：Tailscale（BSD-3-Clause）、noVNC（MPL-2.0）、rclone（MIT）、OpenList（AGPL-3.0，独立容器运行）、python-build-standalone（PSF/上游许可）。校园网 Srun 协议实现为对本校门户的互操作客户端，请遵守你所在学校的使用条款。

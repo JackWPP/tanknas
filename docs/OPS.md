@@ -7,7 +7,7 @@
 | LAN | `http://192.168.31.99/TankNAS` → `/plugins/tanknas/` |
 | Unraid 原生 | `http://192.168.31.99/Main` |
 | Unraid 顶栏入口 | `http://192.168.31.99/TankNAS`（顶部导航 TankNAS 按钮，内嵌控制台） |
-| Tailscale | `http://tanknas.tailadc248.ts.net/TankNAS`（登录后） |
+| Tailscale | `http://tanknas.example-tailnet.ts.net/TankNAS`（登录后） |
 | 直连 | `http://192.168.31.99/plugins/tanknas/` |
 
 账户与 Unraid 相同（root）。没有额外的用户数据库。
@@ -282,9 +282,9 @@ v1.6 手工验证（mock 插座）：Tasmota/Shelly Gen1/Gen2/ESPHome/通用 HTT
 
 ## 10. 交付验证状态
 
-- Tailscale 已由用户授权，状态 **Running**，节点 `100.93.167.25` / `tanknas.tailadc248.ts.net`。
+- Tailscale 已由用户授权，状态 **Running**，节点 `100.64.0.10` / `tanknas.example-tailnet.ts.net`。
 - DNAT 验证：
-  - 未登录访问 `http://100.93.167.25/Main`、`http://tanknas.tailadc248.ts.net/Main` → **302 /login**
+  - 未登录访问 `http://100.64.0.10/Main`、`http://tanknas.example-tailnet.ts.net/Main` → **302 /login**
   - 使用 root 登录后 `/plugins/tanknas/`、dashboard API、`/Main` → **200**
   - 用 network namespace 模拟 100.64.x 源地址做 DNAT 回归，同样返回 302（确认没有 localhost 绕过）
 - tailscaled 重启后状态自动恢复 Running，DNAT 规则仍在（无需重新登录）。

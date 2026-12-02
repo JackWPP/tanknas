@@ -15,8 +15,8 @@ buct_auth.py — 北化校园网自动认证 CLI / 守护进程
 
     {
       "accounts": [
-        {"username": "2021060187", "password": "********", "remark": "jkw"},
-        {"username": "2023060172", "password": "********", "remark": "备用", "enabled": false}
+        {"username": "2021000000", "password": "********", "remark": "main"},
+        {"username": "2023000000", "password": "********", "remark": "backup", "enabled": false}
       ]
     }
 
