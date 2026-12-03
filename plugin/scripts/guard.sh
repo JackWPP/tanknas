@@ -120,6 +120,27 @@ if [ -f /boot/config/plugins/tanknas/campus/config.json ] && command -v jq >/dev
     || /bin/bash /boot/config/plugins/tanknas/scripts/campus-watch.sh start >>"$LOG" 2>&1
 fi
 
+# --- self-heal storage/service mounts after boot ----------------------------
+# At boot emhttp can deadlock scanning share xattrs before shfs is up; docker
+# and libvirt loop-mounts also depend on /mnt/user. Re-assert them once array is
+# STARTED so a reboot self-heals without manual console intervention.
+if grep -q 'mdState="STARTED"' /var/local/emhttp/var.ini 2>/dev/null; then
+  if ! mountpoint /mnt/user >/dev/null 2>&1; then
+    /usr/local/bin/shfs /mnt/user -disks 7 -o default_permissions,allow_other,noatime -o remember=330 >/dev/null 2>&1
+    logger -t tanknas "self-heal: mounted shfs /mnt/user"
+  fi
+  if [ -f /mnt/user/system/docker/docker.img ] && ! mountpoint /var/lib/docker >/dev/null 2>&1; then
+    mount -o loop,noatime /mnt/user/system/docker/docker.img /var/lib/docker 2>/dev/null
+    /etc/rc.d/rc.docker start >/dev/null 2>&1
+    logger -t tanknas "self-heal: docker img mounted + started"
+  fi
+  if [ -f /mnt/user/system/libvirt/libvirt.img ] && ! mountpoint /etc/libvirt >/dev/null 2>&1; then
+    mount -o loop /mnt/user/system/libvirt/libvirt.img /etc/libvirt 2>/dev/null
+    /etc/rc.d/rc.libvirt start >/dev/null 2>&1
+    logger -t tanknas "self-heal: libvirt img mounted + started"
+  fi
+fi
+
 # --- keep plugin cron registered (boot runs start.sh before the plugin symlink) ---
 if [ -L /var/log/plugins/tanknas.plg ] && ! crontab -l 2>/dev/null | grep -q 'tanknas/scripts/guard.sh'; then
   /usr/local/sbin/update_cron >/dev/null 2>&1
